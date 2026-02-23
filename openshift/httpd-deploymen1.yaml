@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-deployment
+  namespace: default
+spec:
+  selector:
+   matchLabels:
+    app1: test-deployment
+  template:
+    metadata:
+       labels:
+         app1: test-deployment
+    spec:
+     containers:
+      - name: httpd-container
+        image: registry.redhat.io/rhel8/httpd-24
+        ports:
+          - containerPort: 8080
